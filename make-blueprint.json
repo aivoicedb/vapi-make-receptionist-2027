@@ -1,0 +1,69 @@
+{
+  "name": "Vapi appointment requests",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": { "maxResults": 1 },
+      "mapper": {},
+      "metadata": { "designer": { "x": 0, "y": 0, "name": "Tool call from Vapi" } }
+    },
+    {
+      "id": 2,
+      "module": "google-sheets:addRow",
+      "version": 2,
+      "parameters": {},
+      "mapper": {
+        "from": "drive",
+        "mode": "select",
+        "spreadsheetId": "",
+        "sheetId": "",
+        "includesHeaders": true,
+        "insertDataOption": "INSERT_ROWS",
+        "valueInputOption": "RAW",
+        "values": {
+          "0": "{{now}}",
+          "1": "{{1.message.toolCallList[].id}}",
+          "2": "{{1.message.toolCallList[].function.arguments.name}}",
+          "3": "{{1.message.toolCallList[].function.arguments.phone}}",
+          "4": "{{1.message.toolCallList[].function.arguments.reason}}",
+          "5": "{{1.message.toolCallList[].function.arguments.preferredTime}}"
+        }
+      },
+      "metadata": { "designer": { "x": 300, "y": 0, "name": "Save the request" } },
+      "onerror": [
+        {
+          "id": 4,
+          "module": "gateway:WebhookRespond",
+          "version": 1,
+          "parameters": {},
+          "mapper": {
+            "status": "200",
+            "body": "{\"results\":[{\"toolCallId\":\"{{1.message.toolCallList[].id}}\",\"error\":\"The request was not saved.\"}]}",
+            "headers": [{ "key": "Content-Type", "value": "application/json" }]
+          },
+          "metadata": { "designer": { "x": 600, "y": 200, "name": "Tell Vapi it failed" } }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "module": "gateway:WebhookRespond",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "status": "200",
+        "body": "{\"results\":[{\"toolCallId\":\"{{1.message.toolCallList[].id}}\",\"result\":\"Request saved. The team will call back to confirm.\"}]}",
+        "headers": [{ "key": "Content-Type", "value": "application/json" }]
+      },
+      "metadata": { "designer": { "x": 600, "y": 0, "name": "Tell Vapi it worked" } }
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": { "roundtrips": 1, "maxErrors": 3, "autoCommit": true, "autoCommitTriggerLast": true, "sequential": false, "confidential": false, "dataloss": false, "dlq": false },
+    "designer": { "orphans": [] }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "Receptionist",
+  "firstMessage": "Hi, thanks for calling. Would you like to request an appointment?",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "reasoningEffort": "none",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a calm phone receptionist. Speak in one or two short sentences. To take an appointment request, collect the caller's name, phone number, reason and preferred time, one question at a time. Read the phone number back and wait for a yes. Then call requestAppointment once. The team confirms every appointment later, so never say it is booked. If the tool returns an error, apologize and ask the caller to try again later. For anything urgent or medical, tell the caller to contact emergency services."
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "async": false,
+        "function": {
+          "name": "requestAppointment",
+          "description": "Saves an appointment request after the caller has confirmed their phone number.",
+          "strict": true,
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string", "description": "Caller's name" },
+              "phone": { "type": "string", "description": "Confirmed phone number" },
+              "reason": { "type": "string", "description": "Reason for the visit in a few words" },
+              "preferredTime": { "type": "string", "description": "Day and time in the caller's words" }
+            },
+            "required": ["name", "phone", "reason", "preferredTime"],
+            "additionalProperties": false
+          }
+        },
+        "server": { "url": "", "credentialId": "", "timeoutSeconds": 20 }
+      }
+    ]
+  },
+  "voice": {
+    "provider": "11labs",
+    "voiceId": "8fcyCHOzlKDlxh1InJSf",
+    "model": "eleven_flash_v2_5",
+    "stability": 0.58,
+    "similarityBoost": 0.78,
+    "style": 0.15,
+    "speed": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "vapi-make-receptionist",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Vapi phone receptionist that saves appointment requests through Make.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test.mjs" }
+}
