@@ -50,7 +50,7 @@ The kit uses [Joseph](https://aivoicedb.com/voices/joseph) (`8fcyCHOzlKDlxh1InJS
 
 To use another voice, set `ELEVENLABS_VOICE_ID` before you create the assistant. [Compare voices for receptionists](https://aivoicedb.com/guides/ai-receptionist-voice).
 
-If your current assistant uses an older default voice such as Sarah or Jessica, it stops working on December 31, 2026. [Find its replacement](https://aivoicedb.com/dec-31).
+If your current assistant uses an older default voice such as Sarah or Jessica, it expires on December 31, 2026. [Find its replacement](https://aivoicedb.com/dec-31).
 
 ## What is tested
 
