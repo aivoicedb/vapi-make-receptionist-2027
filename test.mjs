@@ -98,3 +98,17 @@ test('Nothing is created without --create', async (t) => {
   assert.equal(seen[0].body.voice.voiceId, 'l7kNoIfnJKPg7779LI2t');
   assert.match((await run('./create-assistant.mjs')).err, /Set MAKE_WEBHOOK_URL/);
 });
+
+test('Creating an assistant fails cleanly', async (t) => {
+  const env = { MAKE_WEBHOOK_URL: 'https://hook.example/x', VAPI_CREDENTIAL_ID: 'cred', VAPI_API_KEY: 'key' };
+  const typo = await run('./create-assistant.mjs', ['--crate'], env);
+  assert.equal(typo.code, 2);
+  assert.match(typo.err, /Unknown option --crate/);
+  const offline = await run('./create-assistant.mjs', ['--create'], { ...env, VAPI_BASE_URL: 'http://127.0.0.1:1' });
+  assert.equal(offline.code, 1);
+  assert.match(offline.err, /^Could not reach Vapi/);
+  const url = await serve(t, (req, res) => res.end('<html>'));
+  const odd = await run('./create-assistant.mjs', ['--create'], { ...env, VAPI_BASE_URL: url });
+  assert.equal(odd.code, 1);
+  assert.match(odd.err, /^Vapi did not return an assistant ID/);
+});
