@@ -50,11 +50,11 @@ The kit uses [Joseph](https://aivoicedb.com/voices/joseph) (`8fcyCHOzlKDlxh1InJS
 
 To use another voice, set `ELEVENLABS_VOICE_ID` before you create the assistant. [Compare voices for receptionists](https://aivoicedb.com/guides/ai-receptionist-voice).
 
-If your current assistant uses an older default voice such as Sarah or Jessica, it expires on December 31, 2026. [Find its replacement](https://aivoicedb.com/dec-31).
+If your current assistant uses an older default voice such as Sarah or Jessica, ElevenLabs set a December 31, 2026 expiry date for it. [Find its replacement](https://aivoicedb.com/dec-31).
 
 ## What is tested
 
-`npm test` checks that the assistant, the sheet columns and both answers fit together, using fake servers on your computer. The module names come from Make's published examples, but we have not run the blueprint in a live Make account. Step 3 tests yours. If something does not import, please open an issue.
+`npm test` checks that the assistant, the sheet columns and both answers fit together, using fake servers on your computer. The module names come from Make's published examples, but we have not run the blueprint in a live Make account. Step 3 tests yours. If something does not import, please open an issue. If a voice fails, see [how to fix a missing voice in Vapi](https://aivoicedb.com/errors/voice-not-found/vapi).
 
 ## Before real calls
 
